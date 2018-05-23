@@ -1,13 +1,26 @@
+## Basic Example
+```php
+use ksmz\nana\Nana;
+
+$response = Nana::get('https://httpbin.org/get');
+
+$response->status() // 200
+$response->json()->url // "https://httpbin.org/get"
+
+$response->body() // <Raw JSON string>
+$response->header('
+$response->getHeaderLine('Date') // All calls are proxied to the underlying PSR-7/Guzzle Response instance
+```
+
 ## Configuring
 There are 3 main ways to make a request. Choosing which method to use depends on **when** you wish to configure your clients.
 
 Regardless of which method you're picking, all calls will **always** return a new instance of `Consume`.
 
 ### Consume
-`Consume` is wrapper around Guzzle's PSR-7 Response. It provides a slightly terser syntax for many common tasks when interacting with APIs.
+`Consume` is wrapper around Guzzle/PSR-7's Response. It provides a slightly terser syntax for many common tasks when interacting with APIs.
 
-## Examples
-
+You can also access the underlying raw response instance by calling the methods directly. All calls made to automatically passed directly to `Response`. Checkout Guzzle's [documentation](http://docs.guzzlephp.org/en/stable/psr7.html) for the supported methods.
 
 ## Static Proxy
 Every call made via Nana/static proxy will always return a new `Fetch` instance. 
