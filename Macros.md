@@ -1,4 +1,4 @@
-`Consume` supports macros (via [spatie/macroable](https://github.com/spatie/macroable)).
+`Consume` is macroable (via [spatie/macroable](https://github.com/spatie/macroable)).
 
 ```php
 Consume::macro('isTeapot', function () {
@@ -9,6 +9,8 @@ $response = Nana::get('https://httpbin.org/status/418');
 
 $response->isTeapot(); // true
 ```
+
+## http2
 
 ```php
 Consume::macro('preloadHeaders', function () {
@@ -36,4 +38,29 @@ $response->preloadHeaders();
 //      ],                                              
 //    ]                                                 
 
+```
+
+## Laravel Storage
+
+#### AppServiceProvider
+```php
+use ksmz\nana\Consume;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Storage;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function boot()
+    {
+        Consume::macro('store', function ($name) {
+            return Storage::put($name, $this->stream());
+        });
+    }
+}
+```
+
+#### somewhere else
+```php
+Nana::get('https://picsum.photos/200')
+    ->store('picture.jpg')
 ```
