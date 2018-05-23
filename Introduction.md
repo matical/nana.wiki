@@ -1,15 +1,16 @@
-# Concepts
-
 ## Configuring
 There are 3 main ways to make a request. Choosing which method to use depends on **when** you wish to configure your clients.
 
-Regardless of which method you're picking, all calls **will always** return a new instance of `Consume`.
+Regardless of which method you're picking, all calls will **always** return a new instance of `Consume`.
 
 ### Consume
+`Consume` is wrapper around Guzzle's PSR-7 Response. It provides a slightly terser syntax for many common tasks when interacting with APIs.
+
+## Examples
 
 
 ## Static Proxy
-Every call made via Nana/static proxy will always return a new *Fetch* instance. 
+Every call made via Nana/static proxy will always return a new `Fetch` instance. 
 
 # Examples
 
