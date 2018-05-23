@@ -1,15 +1,18 @@
+This documentation is a WIP.
+
 ## Basic Example
 ```php
 use ksmz\nana\Nana;
 
 $response = Nana::get('https://httpbin.org/get');
 
-$response->status() // 200
-$response->json()->url // "https://httpbin.org/get"
+$response->status(); // 200
+$response->json()->url; // "https://httpbin.org/get"
+$response->header('via'); // "1.1 vegur"
 
-$response->body() // <Raw JSON string>
-$response->header('
-$response->getHeaderLine('Date') // All calls are proxied to the underlying PSR-7/Guzzle Response instance
+$response->body(); // <Raw JSON string>
+
+$response->getHeaderLine('Date'); // All calls are proxied to the underlying PSR-7/Guzzle Response instance
 ```
 
 ## Configuring
