@@ -43,7 +43,8 @@ $response->preloadHeaders();
 
 ```
 
-## Laravel Storage
+## Storing files with Laravel/flysystem
+Instead of using `saveTo()` (which makes use of Guzzle's [sink](http://docs.guzzlephp.org/en/stable/request-options.html#sink)), you can pass the resource directly to flysystem.
 
 #### AppServiceProvider
 ```php
@@ -56,6 +57,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Consume::macro('store', function ($name) {
+            // https://laravel.com/docs/5.6/filesystem#storing-files
             return Storage::put($name, $this->stream());
         });
     }
