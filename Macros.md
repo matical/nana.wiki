@@ -1,5 +1,8 @@
 `Consume` is macroable (via [spatie/macroable](https://github.com/spatie/macroable)).
 
+# Examples
+
+## Custom status code asserts
 ```php
 Consume::macro('isTeapot', function () {
     return $this->status() === 418;
@@ -10,7 +13,7 @@ $response = Nana::get('https://httpbin.org/status/418');
 $response->isTeapot(); // true
 ```
 
-## http2
+## http2 Parsing
 
 ```php
 Consume::macro('preloadHeaders', function () {
