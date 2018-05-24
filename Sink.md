@@ -1,15 +1,10 @@
 ## Sink
-Sinks are *containers* for faucets (clients). You may have different configurations that you want to reuse throughout your code.
-
-Sinks are partly inspired how Laravel handles filesystems.
+Sinks are partly inspired by how Laravel handles filesystems. Sinks can hold multiple pre-configured faucets (clients). You may have different configurations that you want to reuse throughout your code.
 
 You can either pass in an existing instance, or pass in a closure and return a new instance from there.
 
 #### Existing Instance
 ```php
-use ksmz\nana\Sink;
-use ksmz\nana\Fetch;
-
 $instance = (new Fetch(['base_uri' => 'https://httpbin.org']))
                       ->asUserAgent('CustomAgent/0.1')
                       ->accepts('application/x.kaede.v2+json');
@@ -31,3 +26,6 @@ Sink::registerFaucet('image', function () {
 
     return new Fetch($config);
 });
+```
+
+You can also just pass in a name, 
