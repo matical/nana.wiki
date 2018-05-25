@@ -1,5 +1,5 @@
 ## Sink
-Sinks are partly inspired by how Laravel handles filesystems. Sinks can hold multiple pre-configured faucets (clients). You may have different configurations that you want to reuse throughout your code.
+Sinks can hold multiple pre-configured faucets (clients). You may have different configurations that you want to reuse throughout your code.
 
 You can either pass in an existing instance, or pass in a closure and return a new instance from there.
 
@@ -28,4 +28,18 @@ Sink::registerFaucet('image', function () {
 });
 ```
 
-You can also just pass in a name, 
+You can also just drop the 2nd parameter; a default instance will be registered (`new Fetch()`), though you'll be better off making requests with `Nana`.
+
+## Usage
+Sinks are partly inspired by how Laravel handles filesystems. To retrieve registered clients, use `Sink::faucet($name)`, it will return an instance of your registered client.
+
+If a faucet is named *default* (see above), you can leave out `faucet()` and call client methods directly.
+
+#### Examples
+```php
+Sink::get('/get'); // Use the "default" faucet to make a request.
+
+Sink::faucet('image')->get('/get'); // Make a request to https://custom-api-endpoint/get
+    
+Sink::faucet('default')->get('/get'); // Same as the first example, but more explicit
+```
