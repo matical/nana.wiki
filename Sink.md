@@ -1,7 +1,19 @@
 ## Sink
 Sinks can hold multiple pre-configured faucets (clients). You may have different configurations that you want to reuse throughout your code.
 
-You can either pass in an existing instance, or pass in a closure and return a new instance from there.
+```php 
+Sink::registerFaucet($name, array $config);
+```
+
+$config is passed directly to the underlying Guzzle instance, so refer to their [documentation](http://docs.guzzlephp.org/en/stable/request-options.html). 
+
+Though you should keep in mind of things like
+* `body`/`form_params`/`multipart`/`json`
+* `sink`
+* etc.
+
+which should be avoided.
+
 
 #### Existing Instance
 ```php
