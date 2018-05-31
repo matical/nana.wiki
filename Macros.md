@@ -1,4 +1,4 @@
-`Consume` is macroable (via [spatie/macroable](https://github.com/spatie/macroable)).
+`Consume` is macroable.
 
 # Examples
 
