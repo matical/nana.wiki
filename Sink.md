@@ -1,5 +1,5 @@
 ## Note for Laravel
-If you're using Laravel, you should skip this part and use [`ksmz/nana-laravel`](https://github.com/matical/nana-laravel) instead.
+If you're using Laravel, you should skip this part and checkout [`ksmz/nana-laravel`](https://github.com/matical/nana-laravel) instead. It allows you to pre-configure sinks in your `config` as well as make use of existing filesystems (in Laravel).
 
 ## Sinks
 Sinks are partly inspired by how Laravel handles filesystems. They can hold multiple pre-configured faucets (Guzzle clients). You may have different configurations that you want to reuse throughout your code.
