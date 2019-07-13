@@ -35,7 +35,7 @@ Sink::faucet('default')->get('/get');
 
 Since the faucet is marked as `default`, you can omit the call to `faucet()` and call `Fetch` methods directly on the Sink.
 ```php
-Sink::asUserAgent('CustomAgent/0.1')->get('/get');
+Sink::userAgent('CustomAgent/0.1')->get('/get');
 ```
 
 ## Change default sink
